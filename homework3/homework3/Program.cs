@@ -48,6 +48,17 @@
             }
             return r;
         }
+        //возвращать массив слов, приведённых к нижнему регистру
+        public static string[] texttolowarr(string t)
+        {
+            char[] p = { ' ', '.', ',', ':', ';', '-', '!', '?', '\n' };
+            string[] w = t.Split(p, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < w.Length; i++)
+            {
+                w[i] = w[i].ToLower();
+            }
+            return w;
+        }
         static void Main(string[] args)
         {
             //task1
@@ -63,8 +74,14 @@
             string[] s3 = { "sssss s, longer text!", "worSFd", "eeeeeeee bieewfawf hefwEFre." };
             Console.WriteLine(" ");
             texttoarr(s3);
-            foreach (var i in s3) Console.WriteLine(i + "\n");
+            foreach (var i in s3) Console.Write(i + " ");
             //task4
+            Console.WriteLine(" ");
+            Console.WriteLine(" ");
+            string s4 = "Hello, Woadsd!\nNew line: tEst; stqweQng.";
+            var s5 = texttolowarr(s4);
+            foreach (var i in s5) Console.Write(i + " ");
+
         }
     }
 }
