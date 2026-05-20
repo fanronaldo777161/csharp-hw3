@@ -21,12 +21,27 @@
             }
             return r;
         }
+        //текст без запрещенных слов
+        public static string newtext(string[] w, string t)
+        {
+            foreach (var s in w)
+            {
+                t = t.Replace(s, new string('*', s.Length));
+            }
+            return t;
+        }
         static void Main(string[] args)
         {
             //task1
             string[] s = { "abc", "abcde", "a", "abcdefg", "abcdefghi" };
             string[] s1 = addprobtoarr(s);
             foreach (var i in s1) Console.WriteLine(i + "\n");
+            //task2
+            string[] b = { "abc", "qwerty", "fsdof", "sdfsdf" };
+            string text = "hello abc user, sdfsdf qwerty please fsdof do hw";
+            Console.WriteLine(" ");
+            Console.WriteLine(newtext(b, text));
+            //task3
         }
     }
 }
