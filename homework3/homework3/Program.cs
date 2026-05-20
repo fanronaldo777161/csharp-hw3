@@ -30,6 +30,24 @@
             }
             return t;
         }
+        //возвращать массив, состоящий из самых длинных слов в каждой строке, отсортированный по возрастанию их длин
+        public static string[] texttoarr(string[] a)
+        {
+            char[] p = { ' ', '.', ',', '!', '?' };
+            string[] r = new string[a.Length];
+
+            for (int i = 0; i < a.Length; i++)
+            {
+                string[] words = a[i].Split(p, StringSplitOptions.RemoveEmptyEntries);
+                string maxW = "";
+                foreach (var w in words)
+                {
+                    if (w.Length > maxW.Length) maxW = w;
+                }
+                r[i] = maxW;
+            }
+            return r;
+        }
         static void Main(string[] args)
         {
             //task1
@@ -42,6 +60,11 @@
             Console.WriteLine(" ");
             Console.WriteLine(newtext(b, text));
             //task3
+            string[] s3 = { "sssss s, longer text!", "worSFd", "eeeeeeee bieewfawf hefwEFre." };
+            Console.WriteLine(" ");
+            texttoarr(s3);
+            foreach (var i in s3) Console.WriteLine(i + "\n");
+            //task4
         }
     }
 }
