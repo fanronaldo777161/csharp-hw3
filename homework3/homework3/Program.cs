@@ -1,4 +1,6 @@
-﻿namespace homework3
+﻿using System.Text.RegularExpressions;
+
+namespace homework3
 {
     internal class Program
     {
@@ -84,6 +86,11 @@
 
             return c;
         }
+        //определяет сколько в тексте почтовых индексов  с регулярками
+        public static int countind2(string t)
+        {
+            return Regex.Matches(t, @"\b\d{6}\b").Count;
+        }
         static void Main(string[] args)
         {
             //task1
@@ -106,10 +113,12 @@
             string s4 = "Hello, Woadsd!\nNew line: tEst; stqweQng.";
             var s5 = texttolowarr(s4);
             foreach (var i in s5) Console.Write(i + " ");
-            //task5
+            //task5-6
             string ss5 = "code 123456 test 9876543 000000abc 111222 fake 555";
             Console.WriteLine(" ");
             Console.WriteLine($"Без регулярок: {countind(ss5)}");
+            Console.WriteLine(" ");
+            Console.WriteLine($"С регулярками: {countind2(ss5)}");
 
         }
     }
