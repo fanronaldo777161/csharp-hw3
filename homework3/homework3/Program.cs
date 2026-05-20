@@ -59,6 +59,31 @@
             }
             return w;
         }
+        //определяет сколько в тексте почтовых индексов
+        public static int countind(string t)
+        {
+            string[] w = t.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            int c = 0;
+
+            foreach (var s in w)
+            {
+                if (s.Length == 6)
+                {
+                    bool isDig = true;
+                    foreach (char ch in s)
+                    {
+                        if (ch < '0' || ch > '9')
+                        {
+                            isDig = false;
+                            break;
+                        }
+                    }
+                    if (isDig == true) c+=1;
+                }
+            }
+
+            return c;
+        }
         static void Main(string[] args)
         {
             //task1
@@ -81,6 +106,10 @@
             string s4 = "Hello, Woadsd!\nNew line: tEst; stqweQng.";
             var s5 = texttolowarr(s4);
             foreach (var i in s5) Console.Write(i + " ");
+            //task5
+            string ss5 = "code 123456 test 9876543 000000abc 111222 fake 555";
+            Console.WriteLine(" ");
+            Console.WriteLine($"Без регулярок: {countind(ss5)}");
 
         }
     }
